@@ -86,23 +86,24 @@ class MainWindow(QtWidgets.QMainWindow):
         self.setCentralWidget(self.dof_widget)
 
     def keyPressEvent(self, event):
-        if event.key() == Qt.Key.Key_Escape:
-            self.close()
-        elif event.key() == Qt.Key.Key_Return:
-            self.dof_widget.openSelectedFile()
-        elif event.key() == Qt.Key.Key_Down:
-            self.dof_widget.list_.setFocus()
-            n = min(
-                self.dof_widget.list_.currentRow() + 1,
-                self.dof_widget.list_.count() - 1,
-            )
-            self.dof_widget.list_.setCurrentRow(n)
-        elif event.key() == Qt.Key.Key_Up:
-            self.dof_widget.text.setFocus()
-        elif event.key() == Qt.Key.Key_F5:
-            self.database.update()
-            self.dof_widget.updateUI()
-            self.dof_widget.text.setFocus(True)
+        match event.key():
+            case Qt.Key.Key_Escape:
+                self.close()
+            case Qt.Key.Key_Return:
+                self.dof_widget.openSelectedFile()
+            case Qt.Key.Key_Down:
+                self.dof_widget.list_.setFocus()
+                n = min(
+                    self.dof_widget.list_.currentRow() + 1,
+                    self.dof_widget.list_.count() - 1,
+                )
+                self.dof_widget.list_.setCurrentRow(n)
+            case Qt.Key.Key_Up:
+                self.dof_widget.text.setFocus()
+            case Qt.Key.Key_F5:
+                self.database.update()
+                self.dof_widget.updateUI()
+                self.dof_widget.text.setFocus(True)
 
 
 class MainWidget(QtWidgets.QWidget):
