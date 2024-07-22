@@ -58,9 +58,86 @@ class Database:
         return [f for f in self.files if self._doesMatch(filter, f.name)]
 
 
+QT_STYLE = """
+QWidget {
+    background-color: #fff;
+}
+
+QPushButton {
+    padding: 8px 12px;
+    margin: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+ }
+
+ QPushButton:hover {
+    background-color: #fafafa;
+ }
+
+ QPushButton:pressed {
+    background-color: #e0e0e0;
+ }
+
+QLineEdit, QListWidget {
+    padding: 4px;
+    margin: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+QPushButton:focus, QLineEdit:focus, QListWidget:focus {
+    border: 1px solid #0078d7;
+}
+
+QPushButton:disabled {
+    background-color: #f0f0f0;
+    color: #a0a0a0;
+    border: 1px solid #f0f0f0;
+}
+
+QLabel {
+    margin: 4px;
+}
+
+/* Estilizando a barra de rolagem vertical */
+QListWidget QScrollBar:vertical {
+    background: transparent;
+    width: 16px;
+    margin: 0px 0px 0px 4px;
+}
+
+/* Estilizando o polegar (thumb) da barra de rolagem */
+QListWidget QScrollBar::handle:vertical {
+    background: rgba(0, 0, 0, 0.2); /* Semitransparente */
+    min-height: 20px;
+    border-radius: 6px;
+}
+
+/* Estilizando o polegar quando pressionado */
+QListWidget QScrollBar::handle:vertical:pressed {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Removendo os botões de incremento e decremento */
+QListWidget QScrollBar::add-line:vertical,
+QListWidget QScrollBar::sub-line:vertical {
+    height: 0;
+    background: none;
+    border: none;
+}
+
+QListWidget QScrollBar::up-arrow:vertical,
+QListWidget QScrollBar::down-arrow:vertical {
+    width: 0;
+    height: 0;
+}
+"""
+
+
 class MainWindow(QtWidgets.QMainWindow):
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.setStyleSheet(QT_STYLE)
         self.initUI()
 
     def _centerWindow(self):
@@ -72,7 +149,7 @@ class MainWindow(QtWidgets.QMainWindow):
     def initUI(self):
         self.setWindowTitle("Document Finder")
         self.setWindowIcon(QtGui.QIcon.fromTheme("edit-find-symbolic"))
-        self.resize(540, 222)
+        self.resize(540, 234)
         self._centerWindow()
 
         self.database = Database(os.path.join(xdg_config_home(), "dof", "dof.cfg"))
