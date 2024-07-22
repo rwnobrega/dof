@@ -1,2 +1,3 @@
 braceexpand
 PyQt6
+xdg-base-dirs
