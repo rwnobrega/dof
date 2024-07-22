@@ -71,7 +71,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def initUI(self):
         self.setWindowTitle("Document Finder")
-        self.setWindowIcon(QtGui.QIcon.fromTheme("find"))
+        self.setWindowIcon(QtGui.QIcon.fromTheme("edit-find-symbolic"))
 
         self.setWindowFlags(
             Qt.WindowType.WindowCloseButtonHint | Qt.WindowType.WindowMaximizeButtonHint
@@ -123,14 +123,14 @@ class MainWidget(QtWidgets.QWidget):
         self.list_.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
         self.icon = QtWidgets.QLabel()
-        self.icon.setPixmap(QtGui.QIcon.fromTheme("find").pixmap(48, 48))
+        self.icon.setPixmap(QtGui.QIcon.fromTheme("edit-find-symbolic").pixmap(32, 32))
 
         self.button_close = QtWidgets.QPushButton("Close")
-        self.button_close.setIcon(QtGui.QIcon.fromTheme("gtk-close"))
+        self.button_close.setIcon(QtGui.QIcon.fromTheme("window-close-symbolic"))
         self.button_close.clicked.connect(self.parent().close)
 
         self.button_open = QtWidgets.QPushButton("Open")
-        self.button_open.setIcon(QtGui.QIcon.fromTheme("gtk-open"))
+        self.button_open.setIcon(QtGui.QIcon.fromTheme("document-open-symbolic"))
         self.button_open.clicked.connect(self.openSelectedFile)
 
         layout_buttons = QtWidgets.QHBoxLayout()
