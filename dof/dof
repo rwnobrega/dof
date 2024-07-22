@@ -7,7 +7,10 @@ import sys
 import unicodedata
 
 import braceexpand
-from PyQt5 import QtCore, QtGui, QtWidgets
+from PyQt6 import QtGui, QtWidgets
+from PyQt6.QtCore import QFileInfo, QSize, Qt
+
+os.environ["QT_QPA_PLATFORM"] = "xcb"
 
 File = collections.namedtuple("File", ["path", "name"])
 
@@ -60,12 +63,8 @@ class MainWindow(QtWidgets.QMainWindow):
         self.initUI()
 
     def _center_window(self):
-        # https://stackoverflow.com/questions/20243637
         frame_geometry = self.frameGeometry()
-        screen = QtWidgets.QApplication.desktop().screenNumber(
-            QtWidgets.QApplication.desktop().cursor().pos()
-        )
-        center_point = QtWidgets.QApplication.desktop().screenGeometry(screen).center()
+        center_point = self.screen().availableGeometry().center()
         frame_geometry.moveCenter(center_point)
         self.move(frame_geometry.topLeft())
 
@@ -74,7 +73,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.setWindowIcon(QtGui.QIcon.fromTheme("find"))
 
         self.setWindowFlags(
-            QtCore.Qt.WindowCloseButtonHint | QtCore.Qt.WindowMaximizeButtonHint
+            Qt.WindowType.WindowCloseButtonHint | Qt.WindowType.WindowMaximizeButtonHint
         )
         self.resize(540, 222)
         self._center_window()
@@ -88,20 +87,20 @@ class MainWindow(QtWidgets.QMainWindow):
         self.setCentralWidget(self.dof_widget)
 
     def keyPressEvent(self, event):
-        if event.key() == QtCore.Qt.Key_Escape:
+        if event.key() == Qt.Key.Key_Escape:
             self.close()
-        elif event.key() == QtCore.Qt.Key_Return:
+        elif event.key() == Qt.Key.Key_Return:
             self.dof_widget.openSelectedFile()
-        elif event.key() == QtCore.Qt.Key_Down:
+        elif event.key() == Qt.Key.Key_Down:
             self.dof_widget.list_.setFocus()
             n = min(
                 self.dof_widget.list_.currentRow() + 1,
                 self.dof_widget.list_.count() - 1,
             )
             self.dof_widget.list_.setCurrentRow(n)
-        elif event.key() == QtCore.Qt.Key_Up:
+        elif event.key() == Qt.Key.Key_Up:
             self.dof_widget.text.setFocus()
-        elif event.key() == QtCore.Qt.Key_F5:
+        elif event.key() == Qt.Key.Key_F5:
             self.database.update()
             self.dof_widget.updateUI()
             self.dof_widget.text.setFocus(True)
@@ -120,10 +119,10 @@ class MainWidget(QtWidgets.QWidget):
         self.text.textChanged.connect(self.updateUI)
 
         self.list_ = QtWidgets.QListWidget()
-        self.list_.setIconSize(QtCore.QSize(16, 16))
+        self.list_.setIconSize(QSize(16, 16))
         self.list_.itemDoubleClicked.connect(self.openSelectedFile)
-        self.list_.setTextElideMode(QtCore.Qt.ElideMiddle)
-        self.list_.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+        self.list_.setTextElideMode(Qt.TextElideMode.ElideMiddle)
+        self.list_.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
 
         self.icon = QtWidgets.QLabel()
         self.icon.setPixmap(QtGui.QIcon.fromTheme("find").pixmap(48, 48))
@@ -155,7 +154,7 @@ class MainWidget(QtWidgets.QWidget):
         if len(filter) >= 2:
             self.filtered_list = self.database.query(filter)
             for f in self.filtered_list:
-                icon = QtWidgets.QFileIconProvider().icon(QtCore.QFileInfo(f.path))
+                icon = QtWidgets.QFileIconProvider().icon(QFileInfo(f.path))
                 item = QtWidgets.QListWidgetItem(icon, f.name)
                 item.setToolTip(f.path)
                 self.list_.addItem(item)
@@ -176,4 +175,4 @@ if __name__ == "__main__":
     main = MainWindow()
     main.show()
 
-    sys.exit(app.exec_())
+    sys.exit(app.exec())

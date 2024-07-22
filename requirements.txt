@@ -1,2 +1,2 @@
 braceexpand
-PyQt5
+PyQt6
