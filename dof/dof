@@ -72,10 +72,6 @@ class MainWindow(QtWidgets.QMainWindow):
     def initUI(self):
         self.setWindowTitle("Document Finder")
         self.setWindowIcon(QtGui.QIcon.fromTheme("edit-find-symbolic"))
-
-        self.setWindowFlags(
-            Qt.WindowType.WindowCloseButtonHint | Qt.WindowType.WindowMaximizeButtonHint
-        )
         self.resize(540, 222)
         self._centerWindow()
 
