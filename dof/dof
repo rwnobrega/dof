@@ -93,11 +93,9 @@ class MainWindow(QtWidgets.QMainWindow):
                 self.dof_widget.openSelectedFile()
             case Qt.Key.Key_Down:
                 self.dof_widget.list_.setFocus()
-                n = min(
-                    self.dof_widget.list_.currentRow() + 1,
-                    self.dof_widget.list_.count() - 1,
-                )
-                self.dof_widget.list_.setCurrentRow(n)
+                n = self.dof_widget.list_.currentRow() + 1
+                if n < self.dof_widget.list_.count():
+                    self.dof_widget.list_.setCurrentRow(n)
             case Qt.Key.Key_Up:
                 self.dof_widget.text.setFocus()
             case Qt.Key.Key_F5:
