@@ -3,6 +3,7 @@
 import collections
 import glob
 import os
+import string
 import sys
 import unicodedata
 
@@ -58,10 +59,10 @@ class Database:
         return [f for f in self.files if self._doesMatch(filter, f.name)]
 
 
-QT_STYLE = """
+QT_STYLE = string.Template("""
 QWidget {
-    background-color: #fafafb;
-    color: rgba(0, 0, 6, 0.8);
+    background-color: $window_bg;
+    color: $text;
 }
 
 QPushButton {
@@ -69,21 +70,21 @@ QPushButton {
     padding: 5px 15px;
     border: 2px solid transparent;
     border-radius: 9px;
-    background-color: rgba(0, 0, 6, 0.1);
+    background-color: rgba($fg, 0.1);
     font-weight: bold;
 }
 
 QPushButton:hover {
-    background-color: rgba(0, 0, 6, 0.15);
+    background-color: rgba($fg, 0.15);
 }
 
 QPushButton:pressed {
-    background-color: rgba(0, 0, 6, 0.3);
+    background-color: rgba($fg, 0.3);
 }
 
 QPushButton:disabled {
-    background-color: rgba(0, 0, 6, 0.05);
-    color: rgba(0, 0, 6, 0.4);
+    background-color: rgba($fg, 0.05);
+    color: rgba($fg, 0.4);
 }
 
 /* Botão principal (suggested-action do GNOME) */
@@ -106,7 +107,7 @@ QPushButton:default:disabled {
 }
 
 QPushButton:focus {
-    border-color: #7faddd;
+    border-color: $focus;
 }
 
 QLineEdit {
@@ -114,23 +115,23 @@ QLineEdit {
     padding: 0;
     border: 2px solid transparent;
     border-radius: 9px;
-    background-color: rgba(0, 0, 6, 0.1);
+    background-color: rgba($fg, 0.1);
 }
 
 QLineEdit:focus {
-    border-color: #7faddd;
+    border-color: $focus;
 }
 
 QListWidget {
     padding: 6px;
-    border: 1px solid #dedee0;
+    border: 1px solid $view_border;
     border-radius: 12px;
-    background-color: #fff;
+    background-color: $view_bg;
     outline: none;
 }
 
 QListWidget:focus {
-    border: 2px solid #7faddd;
+    border: 2px solid $focus;
     padding: 5px;
 }
 
@@ -141,12 +142,12 @@ QListWidget::item {
 }
 
 QListWidget::item:hover {
-    background-color: rgba(0, 0, 6, 0.04);
+    background-color: rgba($fg, 0.04);
 }
 
 QListWidget::item:selected {
     background-color: rgba(53, 132, 228, 0.25);
-    color: rgba(0, 0, 6, 0.8);
+    color: $text;
 }
 
 QListWidget::item:selected:hover {
@@ -162,18 +163,18 @@ QListWidget QScrollBar:vertical {
 
 /* Estilizando o polegar (thumb) da barra de rolagem */
 QListWidget QScrollBar::handle:vertical {
-    background: rgba(0, 0, 6, 0.2); /* Semitransparente */
+    background: rgba($fg, 0.2); /* Semitransparente */
     min-height: 40px;
     border-radius: 4px;
 }
 
 QListWidget QScrollBar::handle:vertical:hover {
-    background: rgba(0, 0, 6, 0.4);
+    background: rgba($fg, 0.4);
 }
 
 /* Estilizando o polegar quando pressionado */
 QListWidget QScrollBar::handle:vertical:pressed {
-    background: rgba(0, 0, 6, 0.6);
+    background: rgba($fg, 0.6);
 }
 
 /* Removendo os botões de incremento e decremento */
@@ -189,13 +190,23 @@ QListWidget QScrollBar::down-arrow:vertical {
     width: 0;
     height: 0;
 }
-"""
+""")
+
+# Cores do libadwaita
+LIGHT_COLORS = {
+    "window_bg": "#fafafb",
+    "view_bg": "#fff",
+    "view_border": "#dedee0",
+    "text": "rgba(0, 0, 6, 0.8)",
+    "fg": "0, 0, 6",
+    "focus": "#7faddd",
+}
 
 
 class MainWindow(QtWidgets.QMainWindow):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setStyleSheet(QT_STYLE)
+        self.setStyleSheet(QT_STYLE.substitute(LIGHT_COLORS))
         self.initUI()
 
     def _centerWindow(self):
