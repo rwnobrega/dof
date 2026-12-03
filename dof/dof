@@ -109,14 +109,26 @@ QPushButton:focus {
     border-color: #7faddd;
 }
 
-QLineEdit, QListWidget {
+QLineEdit {
+    min-height: 30px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background-color: rgba(0, 0, 6, 0.1);
+}
+
+QLineEdit:focus {
+    border-color: #7faddd;
+}
+
+QListWidget {
     padding: 4px;
     border: 1px solid rgba(0, 0, 6, 0.15);
     border-radius: 4px;
     background-color: #fff;
 }
 
-QLineEdit:focus, QListWidget:focus {
+QListWidget:focus {
     border: 1px solid #3584e4;
 }
 
@@ -208,6 +220,12 @@ class MainWidget(QtWidgets.QWidget):
 
     def initUI(self):
         self.text = QtWidgets.QLineEdit()
+        self.text.setPlaceholderText("Search documents")
+        self.text.setClearButtonEnabled(True)
+        self.text.addAction(
+            QtGui.QIcon.fromTheme("edit-find-symbolic"),
+            QtWidgets.QLineEdit.ActionPosition.LeadingPosition,
+        )
         self.text.textChanged.connect(self.updateUI)
 
         self.list_ = QtWidgets.QListWidget()
@@ -215,9 +233,6 @@ class MainWidget(QtWidgets.QWidget):
         self.list_.itemDoubleClicked.connect(self.openSelectedFile)
         self.list_.setTextElideMode(Qt.TextElideMode.ElideMiddle)
         self.list_.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-
-        self.icon = QtWidgets.QLabel()
-        self.icon.setPixmap(QtGui.QIcon.fromTheme("edit-find-symbolic").pixmap(32, 32))
 
         self.button_close = QtWidgets.QPushButton("Close")
         self.button_close.clicked.connect(self.parent().close)
@@ -231,13 +246,12 @@ class MainWidget(QtWidgets.QWidget):
         layout_buttons.addWidget(self.button_close)
         layout_buttons.addWidget(self.button_open)
 
-        layout = QtWidgets.QGridLayout()
+        layout = QtWidgets.QVBoxLayout()
         layout.setContentsMargins(12, 12, 12, 12)
         layout.setSpacing(12)
-        layout.addWidget(self.icon, 0, 0, 1, 1)
-        layout.addWidget(self.text, 0, 1, 1, 1)
-        layout.addWidget(self.list_, 2, 0, 1, 2)
-        layout.addLayout(layout_buttons, 3, 0, 1, 2)
+        layout.addWidget(self.text)
+        layout.addWidget(self.list_)
+        layout.addLayout(layout_buttons)
 
         self.setLayout(layout)
 
