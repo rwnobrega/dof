@@ -67,7 +67,6 @@ QWidget {
 QPushButton {
     min-height: 20px;
     padding: 5px 15px;
-    margin: 4px;
     border: 2px solid transparent;
     border-radius: 9px;
     background-color: rgba(0, 0, 6, 0.1);
@@ -112,7 +111,6 @@ QPushButton:focus {
 
 QLineEdit, QListWidget {
     padding: 4px;
-    margin: 4px;
     border: 1px solid rgba(0, 0, 6, 0.15);
     border-radius: 4px;
     background-color: #fff;
@@ -120,10 +118,6 @@ QLineEdit, QListWidget {
 
 QLineEdit:focus, QListWidget:focus {
     border: 1px solid #3584e4;
-}
-
-QLabel {
-    margin: 4px;
 }
 
 /* Estilizando a barra de rolagem vertical */
@@ -238,6 +232,8 @@ class MainWidget(QtWidgets.QWidget):
         layout_buttons.addWidget(self.button_open)
 
         layout = QtWidgets.QGridLayout()
+        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setSpacing(12)
         layout.addWidget(self.icon, 0, 0, 1, 1)
         layout.addWidget(self.text, 0, 1, 1, 1)
         layout.addWidget(self.list_, 2, 0, 1, 2)
