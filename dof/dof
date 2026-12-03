@@ -8,7 +8,7 @@ import sys
 import unicodedata
 
 import braceexpand
-from PyQt6 import QtGui, QtWidgets
+from PyQt6 import QtDBus, QtGui, QtWidgets
 from PyQt6.QtCore import QFileInfo, QSize, Qt
 from xdg_base_dirs import xdg_config_home
 
@@ -197,11 +197,47 @@ LIGHT_COLORS = {
     "focus": "#7faddd",
 }
 
+DARK_COLORS = {
+    "window_bg": "#222226",
+    "view_bg": "#1d1d20",
+    "view_border": "#39393c",
+    "text": "#fff",
+    "fg": "255, 255, 255",
+    "focus": "#527993",
+}
+
+
+def system_prefers_dark():
+    portal = QtDBus.QDBusInterface(
+        "org.freedesktop.portal.Desktop",
+        "/org/freedesktop/portal/desktop",
+        "org.freedesktop.portal.Settings",
+    )
+    reply = portal.call("ReadOne", "org.freedesktop.appearance", "color-scheme")
+    return reply.arguments() == [1]
+
+
+def is_dark_style():
+    return QtGui.QGuiApplication.styleHints().colorScheme() == Qt.ColorScheme.Dark
+
+
+def symbolic_icon(name):
+    icon = QtGui.QIcon.fromTheme(name)
+    if icon.isNull() or not is_dark_style():
+        return icon
+    pixmap = icon.pixmap(64, 64)
+    painter = QtGui.QPainter(pixmap)
+    painter.setCompositionMode(QtGui.QPainter.CompositionMode.CompositionMode_SourceIn)
+    painter.fillRect(pixmap.rect(), Qt.GlobalColor.white)
+    painter.end()
+    return QtGui.QIcon(pixmap)
+
 
 class MainWindow(QtWidgets.QMainWindow):
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setStyleSheet(QT_STYLE.substitute(LIGHT_COLORS))
+        colors = DARK_COLORS if is_dark_style() else LIGHT_COLORS
+        self.setStyleSheet(QT_STYLE.substitute(colors))
         self.initUI()
 
     def _centerWindow(self):
@@ -254,7 +290,7 @@ class MainWidget(QtWidgets.QWidget):
         self.text.setPlaceholderText("Search documents")
         self.text.setClearButtonEnabled(True)
         self.text.addAction(
-            QtGui.QIcon.fromTheme("edit-find-symbolic"),
+            symbolic_icon("edit-find-symbolic"),
             QtWidgets.QLineEdit.ActionPosition.LeadingPosition,
         )
         self.text.textChanged.connect(self.updateUI)
@@ -309,6 +345,8 @@ class MainWidget(QtWidgets.QWidget):
 
 if __name__ == "__main__":
     app = QtWidgets.QApplication(sys.argv)
+    if system_prefers_dark():
+        app.styleHints().setColorScheme(Qt.ColorScheme.Dark)
 
     main = MainWindow()
     main.show()
