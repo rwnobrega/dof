@@ -122,33 +122,58 @@ QLineEdit:focus {
 }
 
 QListWidget {
-    padding: 4px;
-    border: 1px solid rgba(0, 0, 6, 0.15);
-    border-radius: 4px;
+    padding: 6px;
+    border: 1px solid #dedee0;
+    border-radius: 12px;
     background-color: #fff;
+    outline: none;
 }
 
 QListWidget:focus {
-    border: 1px solid #3584e4;
+    border: 2px solid #7faddd;
+    padding: 5px;
+}
+
+QListWidget::item {
+    padding: 6px;
+    margin-bottom: 2px;
+    border-radius: 9px;
+}
+
+QListWidget::item:hover {
+    background-color: rgba(0, 0, 6, 0.04);
+}
+
+QListWidget::item:selected {
+    background-color: rgba(53, 132, 228, 0.25);
+    color: rgba(0, 0, 6, 0.8);
+}
+
+QListWidget::item:selected:hover {
+    background-color: rgba(53, 132, 228, 0.32);
 }
 
 /* Estilizando a barra de rolagem vertical */
 QListWidget QScrollBar:vertical {
     background: transparent;
-    width: 16px;
+    width: 12px;
     margin: 0px 0px 0px 4px;
 }
 
 /* Estilizando o polegar (thumb) da barra de rolagem */
 QListWidget QScrollBar::handle:vertical {
-    background: rgba(0, 0, 0, 0.2); /* Semitransparente */
-    min-height: 20px;
-    border-radius: 6px;
+    background: rgba(0, 0, 6, 0.2); /* Semitransparente */
+    min-height: 40px;
+    border-radius: 4px;
+}
+
+QListWidget QScrollBar::handle:vertical:hover {
+    background: rgba(0, 0, 6, 0.4);
 }
 
 /* Estilizando o polegar quando pressionado */
 QListWidget QScrollBar::handle:vertical:pressed {
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 6, 0.6);
 }
 
 /* Removendo os botões de incremento e decremento */
@@ -182,7 +207,7 @@ class MainWindow(QtWidgets.QMainWindow):
     def initUI(self):
         self.setWindowTitle("Document Finder")
         self.setWindowIcon(QtGui.QIcon.fromTheme("edit-find-symbolic"))
-        self.resize(540, 234)
+        self.resize(540, 300)
         self._centerWindow()
 
         self.database = Database(os.path.join(xdg_config_home(), "dof", "dof.cfg"))
