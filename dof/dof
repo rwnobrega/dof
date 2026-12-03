@@ -9,7 +9,7 @@ import unicodedata
 
 import braceexpand
 from PyQt6 import QtDBus, QtGui, QtWidgets
-from PyQt6.QtCore import QFileInfo, QSize, Qt
+from PyQt6.QtCore import QFileInfo, QSize, Qt, pyqtSlot
 from xdg_base_dirs import xdg_config_home
 
 os.environ["QT_QPA_PLATFORM"] = "xcb"
@@ -236,9 +236,31 @@ def symbolic_icon(name):
 class MainWindow(QtWidgets.QMainWindow):
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.initUI()
+        self.applyColorScheme()
+        QtGui.QGuiApplication.styleHints().colorSchemeChanged.connect(
+            self.applyColorScheme
+        )
+        QtDBus.QDBusConnection.sessionBus().connect(
+            "org.freedesktop.portal.Desktop",
+            "/org/freedesktop/portal/desktop",
+            "org.freedesktop.portal.Settings",
+            "SettingChanged",
+            self.onPortalSettingChanged,
+        )
+
+    @pyqtSlot()
+    def applyColorScheme(self):
         colors = DARK_COLORS if is_dark_style() else LIGHT_COLORS
         self.setStyleSheet(QT_STYLE.substitute(colors))
-        self.initUI()
+        self.dof_widget.search_action.setIcon(symbolic_icon("edit-find-symbolic"))
+
+    @pyqtSlot(QtDBus.QDBusMessage)
+    def onPortalSettingChanged(self, message):
+        namespace, key, value = message.arguments()
+        if (namespace, key) == ("org.freedesktop.appearance", "color-scheme"):
+            scheme = Qt.ColorScheme.Dark if value == 1 else Qt.ColorScheme.Light
+            QtGui.QGuiApplication.styleHints().setColorScheme(scheme)
 
     def _centerWindow(self):
         frame_geometry = self.frameGeometry()
@@ -289,7 +311,7 @@ class MainWidget(QtWidgets.QWidget):
         self.text = QtWidgets.QLineEdit()
         self.text.setPlaceholderText("Search documents")
         self.text.setClearButtonEnabled(True)
-        self.text.addAction(
+        self.search_action = self.text.addAction(
             symbolic_icon("edit-find-symbolic"),
             QtWidgets.QLineEdit.ActionPosition.LeadingPosition,
         )
