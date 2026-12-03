@@ -174,7 +174,7 @@ class MainWindow(QtWidgets.QMainWindow):
             case Qt.Key.Key_F5:
                 self.database.update()
                 self.dof_widget.updateUI()
-                self.dof_widget.text.setFocus(True)
+                self.dof_widget.text.setFocus()
 
 
 class MainWidget(QtWidgets.QWidget):
