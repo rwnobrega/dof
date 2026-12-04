@@ -287,7 +287,7 @@ class MainWindow(QtWidgets.QMainWindow):
         match event.key():
             case Qt.Key.Key_Escape:
                 self.close()
-            case Qt.Key.Key_Return:
+            case Qt.Key.Key_Return | Qt.Key.Key_Enter:
                 self.dof_widget.openSelectedFile()
             case Qt.Key.Key_Down:
                 self.dof_widget.list_.setFocus()
