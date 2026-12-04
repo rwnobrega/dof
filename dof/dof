@@ -50,7 +50,7 @@ class Database:
         )
 
         for place in all_places:
-            for f in sorted(glob.glob(os.path.expandvars(place), recursive=True)):
+            for f in sorted(glob.glob(place, recursive=True)):
                 base = os.path.basename(f)
                 self.files.append(File(path=f, name=os.path.splitext(base)[0]))
 
