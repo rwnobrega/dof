@@ -350,8 +350,13 @@ class MainWidget(QtWidgets.QWidget):
         filter = self.text.text().strip()
         if len(filter) >= 2:
             self.filtered_list = self.database.query(filter)
+            provider = QtWidgets.QFileIconProvider()
+            icons = {}
             for f in self.filtered_list:
-                icon = QtWidgets.QFileIconProvider().icon(QFileInfo(f.path))
+                suffix = os.path.splitext(f.path)[1].lower() or f.path
+                if suffix not in icons:
+                    icons[suffix] = provider.icon(QFileInfo(f.path))
+                icon = icons[suffix]
                 item = QtWidgets.QListWidgetItem(icon, f.name)
                 item.setToolTip(f.path)
                 self.list_.addItem(item)
