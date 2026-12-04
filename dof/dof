@@ -27,11 +27,13 @@ def strip_accents(s):
 
 class Database:
     def __init__(self, config_file):
-        self.places = self.readConfig(config_file)
+        self.config_file = config_file
 
-    def readConfig(self, config_file):
+    def readConfig(self):
+        if not os.path.exists(self.config_file):
+            return []
         places = []
-        with open(config_file) as f:
+        with open(self.config_file) as f:
             for line in f:
                 line = line.strip()
                 if line != "" and not line.startswith("#"):
@@ -43,7 +45,7 @@ class Database:
 
         all_places = sorted(
             os.path.expandvars(place)
-            for line in self.places
+            for line in self.readConfig()
             for place in braceexpand.braceexpand(line)
         )
 
