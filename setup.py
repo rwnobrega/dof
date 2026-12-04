@@ -1,4 +1,4 @@
-from setuptools import find_packages, setup
+from setuptools import setup
 
 _long_description = """
 **dof** is a minimalist document finder inspired by [Xfce4 Application Finder](http://docs.xfce.org/xfce/xfce4-appfinder/start). It is written in [Python3](http://www.python.org/) and uses [PyQt6](http://www.riverbankcomputing.com/software/pyqt/). Currently Linux only.
@@ -16,7 +16,7 @@ setup(
     project_urls={
         "Source": "https://github.com/rwnobrega/dof/",
     },
-    packages=find_packages("dof"),
+    packages=[],
     scripts=["dof/dof"],
     install_requires=["braceexpand", "PyQt6", "xdg-base-dirs"],
     python_requires=">=3.10",
