@@ -4,6 +4,7 @@ import collections
 import glob
 import os
 import string
+import subprocess
 import sys
 import unicodedata
 
@@ -361,7 +362,7 @@ class MainWidget(QtWidgets.QWidget):
         idx = self.list_.currentRow()
         if idx >= 0:
             f = self.filtered_list[idx]
-            os.system('xdg-open "{}"'.format(f.path))
+            subprocess.run(["xdg-open", f.path])
             self.parent().close()
 
 
